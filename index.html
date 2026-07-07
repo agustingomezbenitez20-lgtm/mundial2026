@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundial 2026</title>
+    <style>
+        :root {
+            --bg-color: #1a1a2e;
+            --card-bg: #161616;
+            --accent-color: #e94560;
+            --text-color: #ffffff;
+            --text-muted: #b5b5b5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #4361ee;
+            border-bottom: 2px solid #4361ee;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .info-general {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .info-texto p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .info-texto strong {
+            color: var(--accent-color);
+        }
+
+        .copa-img {
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .copa-img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Grid para los grupos */
+        .grupos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .grupo-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .grupo-card h3 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1.3rem;
+            background-color: rgba(233, 69, 96, 0.1);
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            font-size: 0.95rem;
+        }
+
+        th {
+            color: var(--accent-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        td b {
+            color: var(--text-muted);
+        }
+
+        /* Sección multimedia y predicciones */
+        .extras {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        .mapa-box iframe {
+            border-radius: 8px;
+            max-width: 100%;
+        }
+
+        .predicciones {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .predicciones h3 {
+            color: #ffd166;
+            text-transform: uppercase;
+            margin-top: 0;
+            border-bottom: 2px solid #ffd166;
+            padding-bottom: 10px;
+        }
+
+        .pregunta {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .respuesta {
+            margin: 0;
+            color: var(--text-color);
+            background: rgba(255,255,255,0.05);
+            padding: 8px 12px;
+            border-left: 3px solid #ffd166;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Mundial 2026 - Fase de Grupos</h1>
+
+    <!-- INFORMACIÓN GENERAL -->
+    <div class="info-general">
+        <div class="info-texto">
+            <h2>Información General</h2>
+            <p>
+                <strong>Países Anfitriones:</strong> Canadá, México y Estados Unidos<br>
+                <strong>Cantidad de Selecciones:</strong> 48 selecciones nacionales<br>
+                <strong>Fecha de Inicio:</strong> 11 de Junio
+            </p>
+        </div>
+        <img class="copa-img" src="https://phantom-marca-mx.unidadeditorial.es/f9ca19813cf8ffc6dc4cf7174bcf70a8/resize/660/f/webp/mx/assets/multimedia/imagenes/2023/05/18/16843852531648.jpg" alt="Esta es la copa del mundo" width="400" height="300">
+    </div>
+
+    <!-- CUADRÍCULA DE GRUPOS -->
+    <div class="grupos-grid">
+
+        <!-- GRUPO A -->
+        <div class="grupo-card">
+            <h3>Grupo A</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>México</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Corea del Sur</td><td><b>AFC</b></td></tr>
+                <tr><td>Chequia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Sudáfrica</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO B -->
+        <div class="grupo-card">
+            <h3>Grupo B</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Qatar</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Suiza</td><td><b>AFC</b></td></tr>
+                <tr><td>Bosnia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Canadá</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO C -->
+        <div class="grupo-card">
+            <h3>Grupo C</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Brasil</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Marruecos</td><td><b>AFC</b></td></tr>
+                <tr><td>Haití</td><td><b>UEFA</b></td></tr>
+                <tr><td>Escocia</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO D -->
+        <div class="grupo-card">
+            <h3>Grupo D</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>EEUU</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Paraguay</td><td><b>AFC</b></td></tr>
+                <tr><td>Australia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Turquía</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO E -->
+        <div class="grupo-card">
+            <h3>Grupo E</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Alemania</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Curazao</td><td><b>AFC</b></td></tr>
+                <tr><td>Ecuador</td><td><b>UEFA</b></td></tr>
+                <tr><td>Costa de Marfil</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO F -->
+        <div class="grupo-card">
+            <h3>Grupo F</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>México</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Corea del Sur</td><td><b>AFC</b></td></tr>
+                <tr><td>Chequia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Sudáfrica</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO G -->
+        <div class="grupo-card">
+            <h3>Grupo G</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Países Bajos</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Japón</td><td><b>AFC</b></td></tr>
+                <tr><td>Suecia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Túnez</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO H -->
+        <div class="grupo-card">
+            <h3>Grupo H</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Bélgica</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Egipto</td><td><b>AFC</b></td></tr>
+                <tr><td>Irán</td><td><b>UEFA</b></td></tr>
+                <tr><td>Nueva Zelanda</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO I -->
+        <div class="grupo-card">
+            <h3>Grupo I</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>España</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Uruguay</td><td><b>AFC</b></td></tr>
+                <tr><td>Cabo Verde</td><td><b>UEFA</b></td></tr>
+                <tr><td>Arabia Saudita</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO J -->
+        <div class="grupo-card">
+            <h3>Grupo J</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Francia</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Senegal</td><td><b>AFC</b></td></tr>
+                <tr><td>Irak</td><td><b>UEFA</b></td></tr>
+                <tr><td>Noruega</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO K -->
+        <div class="grupo-card">
+            <h3>Grupo K</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Argentina</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Austria</td><td><b>AFC</b></td></tr>
+                <tr><td>Argelia</td><td><b>UEFA</b></td></tr>
+                <tr><td>Jordania</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO L -->
+        <div class="grupo-card">
+            <h3>Grupo L</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Portugal</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Colombia</td><td><b>AFC</b></td></tr>
+                <tr><td>Uzbekistán</td><td><b>UEFA</b></td></tr>
+                <tr><td>Curazao</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+        <!-- GRUPO M -->
+        <div class="grupo-card">
+            <h3>Grupo M</h3>
+            <table>
+                <tr><th>Selecciones</th><th>Conf.</th></tr>
+                <tr><td>Inglaterra</td><td><b>CONCACAF</b></td></tr>
+                <tr><td>Croacia</td><td><b>AFC</b></td></tr>
+                <tr><td>Ghana</td><td><b>UEFA</b></td></tr>
+                <tr><td>Panamá</td><td><b>CAF</b></td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN INFERIOR: MAPA Y PREDICCIONES -->
+    <div class="extras">
+        <div class="mapa-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.528366055898!2d-99.15310262580982!3d19.302865744813207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce005208010919%3A0x9761ee695190b694!2sEstadio%20Ciudad%20de%20M%C3%A9xico!5e0!3m2!1ses!2sar!4v1782827825046!5m2!1ses!2sar" width="500" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+        <div class="predicciones">
+            <h3>Mi Predicción para el Mundial 2026</h3>
+            
+            <p class="pregunta">¿Qué selección será campeona?</p>
+            <p class="respuesta">Para nosotros la campeona será <strong>Argentina</strong>.</p>
+            
+            <p class="pregunta">¿Qué dos selecciones jugarán la final?</p>
+            <p class="respuesta">Para nosotros, por cómo vienen jugando y por las llaves que se formaron, se repetirá la final de <strong>Francia vs Argentina</strong>.</p>
+            
+            <p class="pregunta">¿Qué jugador podría destacarse en el torneo?</p>
+            <p class="respuesta">Obviamente el mejor de todos los tiempos: <strong>Lionel Andrés Messi</strong>.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
